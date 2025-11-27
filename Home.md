@@ -34,6 +34,7 @@ mkdir recipes-radar
 ```
 
 ### Create your own recipe following the structure. In our case it is ```radar‑gesture‑recognition``` 
+Please note that the trained neural network needs to be compile to c code. We use open-source project TVM. For more details, please have a look at our [training / deployment framework](https://github.com/yunjinli/Radar-Gesture-Recognition) of this project.
 ```
 .../repos
     └── meta-zukimo/
@@ -47,24 +48,9 @@ mkdir recipes-radar
 * Point `SRC_URI` in the `.bb` either to the local `files/` directory or to an external git tag.
 ---
 
-## Configure the build directory
+## Include New Recipes into Image Built
 
-```bash
-cd zukimo_bsp
-source oe-init-build-env build-zukimo   # creates build dir & drops you inside
-```
-
-### a) Ensure the layer is in **`bblayers.conf`**
-
-```diff
-BBLAYERS ?= " \
-    ${TOPDIR}/../sources/poky/meta \
-    ...
-+   ${TOPDIR}/../sources/meta-zukimo \
-"
-```
-
-### b) Modify the zukimo-image-base.bb to include the new recipes
+### Modify the zukimo-image-base.bb to include the new recipes
 
 ```diff
 ## ZuSE-KI-mobil/applications/arm-core-radar-gesture-detection-demo/repos/meta-zukimo/recipes-core/images/zukimo-image-base.bb
@@ -98,7 +84,7 @@ source setup-env                         # If you haven't done
 
 ```bash
 bitbake zukimo-image-base
-`make build images tftp nfs`
+make build images tftp nfs
 ```
 
 Yocto will compile the deme, and bake them straight into the image.
