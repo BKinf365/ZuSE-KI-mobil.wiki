@@ -79,7 +79,6 @@ IMAGE_INSTALL:append = "            \
 
 ```bash
 source setup-env --machine zukimo        # If you haven't done
-source setup-env                         # If you haven't done
 ```
 
 ```bash
