@@ -3,7 +3,7 @@
 Welcome to the full documentation for the Radar-based Hand Gesture Recognition system.
 
 Use the left navigation to browse:
-1. [Overview](1.-Overview.md)
+1. [Overview](1.-Overview)
 2. [System Architecture](2.-System-Architecture.md)
 3. [Yocto Integration](3.-Yocto-Integration.md)
 4. [TVM Runtime & C++ Inference](4.-TVM-and-CPP-Inference.md)
